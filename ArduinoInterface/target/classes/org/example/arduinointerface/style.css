@@ -1,0 +1,336 @@
+/* ==========================================================================
+   1. ПАЛИТРА ПЕРЕМЕННЫХ И ОБЩИЕ НАСТРОЙКИ
+   ========================================================================== */
+.root {
+    /* Базовые цвета приложения */
+    -color-bg-main: #f8f9fa;
+    -color-bg-card: #ffffff;
+    -color-border: #e2e8f0;
+    -color-text-main: #1e293b;
+    -color-text-muted: #64748b;
+
+    /* Цветовая палитра параметров/графиков */
+    -color-speed-1: #2563eb;      /* Синий */
+    -color-speed-2: #059669;      /* Зеленый */
+    -color-pressure-1: #dc2626;   /* Красный */
+    -color-pressure-2: #d97706;   /* Оранжевый */
+
+    /* Размеры шрифтов задаются в UiFontSizes.java. */
+    -fx-background-color: -color-bg-main;
+    -fx-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   2. КОНТЕЙНЕРЫ И МАКЕТ (LAYOUT)
+   ========================================================================== */
+.main-container {
+    -fx-background-color: -color-bg-main;
+    -fx-padding: 12px;
+    -fx-spacing: 12px;
+}
+
+.top-bar {
+    -fx-padding: 6px 10px;
+    -fx-spacing: 12px;
+    -fx-alignment: center-left;
+}
+
+.charts-grid {
+    -fx-hgap: 12px;
+    -fx-vgap: 12px;
+}
+
+.chart-card {
+    -fx-spacing: 10px;
+    -fx-alignment: center;
+}
+
+.field-label {
+    -fx-text-fill: -color-text-main;
+    -fx-font-weight: normal;
+}
+
+/* ==========================================================================
+   3. КНОПКИ И ВЫПАДАЮЩИЕ СПИСКИ (CONTROLS)
+   ========================================================================== */
+.btn {
+    -fx-padding: 6px 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+}
+.btn-primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.btn-danger {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: #ffffff;
+}
+.btn-danger:hover {
+    -fx-background-color: #dc2626;
+}
+
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+/* ==========================================================================
+   4. СТИЛИЗАЦИЯ ГРАФИКОВ (LINE CHARTS)
+   ========================================================================== */
+.chart {
+    -fx-padding: 4px;
+}
+
+.chart-plot-background {
+    -fx-background-color: -color-bg-card;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: #f1f5f9;
+    -fx-stroke-width: 1px;
+    -fx-stroke-dash-array: 3px, 3px;
+}
+
+.chart-title {
+    -fx-text-fill: -color-text-main;
+    -fx-font-weight: bold;
+}
+
+.axis-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text-main;
+}
+
+.axis {
+    -fx-tick-label-fill: -color-text-main;
+}
+
+.chart-legend-item {
+    -fx-text-fill: -color-text-main;
+}
+
+/* Стили линий и точек по ID графика */
+#chartOneSpeed .chart-series-line   { -fx-stroke: -color-speed-1; -fx-stroke-width: 2px; }
+#chartOneSpeed .chart-line-symbol  { -fx-background-color: -color-speed-1; -fx-background-radius: 3px; -fx-padding: 2px; }
+
+#chartTwoSpeed .chart-series-line   { -fx-stroke: -color-speed-2; -fx-stroke-width: 2px; }
+#chartTwoSpeed .chart-line-symbol  { -fx-background-color: -color-speed-2; -fx-background-radius: 3px; -fx-padding: 2px; }
+
+#chartOnePressure .chart-series-line { -fx-stroke: -color-pressure-1; -fx-stroke-width: 2px; }
+#chartOnePressure .chart-line-symbol { -fx-background-color: -color-pressure-1; -fx-background-radius: 3px; -fx-padding: 2px; }
+
+#chartTwoPressure .chart-series-line { -fx-stroke: -color-pressure-2; -fx-stroke-width: 2px; }
+#chartTwoPressure .chart-line-symbol { -fx-background-color: -color-pressure-2; -fx-background-radius: 3px; -fx-padding: 2px; }
+
+.chart-line-symbol:hover {
+    -fx-scale-x: 1.5;
+    -fx-scale-y: 1.5;
+    -fx-cursor: hand;
+}
+
+/* ==========================================================================
+   5. ТРЕКЕРЫ / ПРИЦЕЛЫ (CIRCLE) И ИНФО-ПАНЕЛИ (TOOLTIP)
+   ========================================================================== */
+.tracker-circle {
+    -fx-fill: #ffffff;
+    -fx-stroke-width: 2px;
+}
+
+.tracker-speed-1    { -fx-stroke: -color-speed-1; }
+.tracker-speed-2    { -fx-stroke: -color-speed-2; }
+.tracker-pressure-1 { -fx-stroke: -color-pressure-1; }
+.tracker-pressure-2 { -fx-stroke: -color-pressure-2; }
+
+.info-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+    -fx-text-fill: -color-text-main;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 8px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+    -fx-translate-x: 60px;
+    -fx-translate-y: 35px;
+}
+
+/* ==========================================================================
+   6. ТАБЛИЦЫ ДАННЫХ (TABLE VIEW)
+   ========================================================================== */
+.data-table {
+    -fx-background-color: -color-bg-card;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-pref-width: 150px;
+    -fx-min-width: 150px;
+    -fx-max-width: 150px;
+}
+
+.data-table .column-header-background {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 6px 6px 0 0;
+}
+
+.data-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 28px;
+}
+
+.data-table .column-header .label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f8f9fa;
+    -fx-text-fill: -color-text-main;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f8fafc;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e0e7ff;
+    -fx-text-fill: #1e40af;
+}
+
+/* ==========================================================================
+   7. УВЕДОМЛЕНИЯ (TOAST NOTIFICATIONS)
+   ========================================================================== */
+.status-toast {
+    -fx-padding: 8px 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.12), 10, 0, 0, 3);
+}
+
+/* Успешное подключение / отключение */
+.toast-success {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #15803d;
+    -fx-border-color: #86efac;
+}
+
+/* Ошибка подключения */
+.toast-error {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+    -fx-border-color: #fca5a5;
+}
+
+/* ==========================================================================
+   8. ДОПОЛНИТЕЛЬНЫЕ КНОПКИ И ВКЛАДКА МОДЕЛИ
+   ========================================================================== */
+.btn-secondary {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+}
+.btn-secondary:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.btn-success {
+    -fx-background-color: #059669;
+    -fx-text-fill: #ffffff;
+}
+.btn-success:hover {
+    -fx-background-color: #047857;
+}
+
+.btn-step {
+    -fx-padding: 4px 6px;
+    -fx-font-weight: bold;
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+}
+.btn-step:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.model-sidebar {
+    -fx-background-color: -color-bg-card;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 14px;
+}
+
+/* 1. График давления модели (Красная линия и красный значок легенды) */
+#chartModelPressure .default-color0.chart-series-line {
+    -fx-stroke: -color-pressure-1;
+    -fx-stroke-width: 2.5px;
+}
+#chartModelPressure .default-color0.chart-line-symbol,
+#chartModelPressure .default-color0.chart-legend-item-symbol {
+    -fx-background-color: -color-pressure-1;
+}
+
+/* 2. График переноса: Серия 0 — Свободные частицы C(z) (Синяя линия + синий значок в легенде) */
+#chartModelTransport .default-color0.chart-series-line {
+    -fx-stroke: -color-speed-1;
+    -fx-stroke-width: 2.5px;
+}
+#chartModelTransport .default-color0.chart-line-symbol,
+#chartModelTransport .default-color0.chart-legend-item-symbol {
+    -fx-background-color: -color-speed-1;
+}
+
+/* 3. График переноса: Серия 1 — Удержанные частицы S(z) (Зеленая линия + зеленый значок в легенде) */
+#chartModelTransport .default-color1.chart-series-line {
+    -fx-stroke: -color-speed-2;
+    -fx-stroke-width: 2.5px;
+}
+#chartModelTransport .default-color1.chart-line-symbol,
+#chartModelTransport .default-color1.chart-legend-item-symbol {
+    -fx-background-color: -color-speed-2;
+}
+
+.calibration-box {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px;
+}
+
+/* ==========================================================================
+   ПОЛЗУНОК МОЩНОСТИ ПОМПЫ
+   ========================================================================== */
+.top-bar .slider .track {
+    -fx-background-color: #cbd5e1;
+    -fx-pref-height: 5px;
+    -fx-background-radius: 3px;
+}
+
+.top-bar .slider .thumb {
+    -fx-background-color: #0284c7;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.top-bar .slider .thumb:hover {
+    -fx-background-color: #0369a1;
+}

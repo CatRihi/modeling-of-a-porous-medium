@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<!-- Корневой StackPane выводит уведомления statusLabel поверх всех вкладок -->
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.arduinointerface.UIDraw"
+           styleClass="main-container">
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" maxWidth="Infinity" maxHeight="Infinity">
+
+        <!-- ================= ВКЛАДКА 1: МОНИТОРИНГ СТЕНДА ================= -->
+        <Tab text="Экспериментальный стенд">
+            <VBox spacing="10" style="-fx-padding: 8 0 0 0;">
+                <!-- Верхняя панель управления -->
+                <HBox styleClass="top-bar">
+                    <Label text="Порт Arduino:" styleClass="field-label"/>
+                    <ComboBox fx:id="portComboBox" promptText="Выберите порт..." prefWidth="220"/>
+                    <Button fx:id="refreshPortsButton" text="Обновить порты" styleClass="btn, btn-secondary"/>
+                    <Button fx:id="connectButton" text="Подключить" styleClass="btn, btn-primary"/>
+                    <Button fx:id="clearButton" text="Очистить графики" styleClass="btn, btn-danger"/>
+
+                    <Separator orientation="VERTICAL"/>
+
+                    <!-- БЛОК УПРАВЛЕНИЯ МОЩНОСТЬЮ ПОМПЫ -->
+                    <Label text="Помпа:" styleClass="field-label"/>
+                    <Slider fx:id="pumpSlider" min="0" max="100" value="100" prefWidth="130"
+                            blockIncrement="5" showTickMarks="false"/>
+                    <Label fx:id="pumpPowerLabel" text="100%" prefWidth="42"
+                           style="-fx-font-weight: bold; -fx-text-fill: -color-speed-1;"/>
+
+                    <Separator orientation="VERTICAL"/>
+
+                    <Button fx:id="saveChartsButton" text="Скачать графики" styleClass="btn, btn-secondary"/>
+                    <Button fx:id="saveTablesButton" text="Сохранить таблицы" styleClass="btn, btn-secondary"/>
+                </HBox>
+
+                <!-- Сетка 2х2 с графиками -->
+                <GridPane styleClass="charts-grid" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints percentHeight="50.0" vgrow="ALWAYS"/>
+                        <RowConstraints percentHeight="50.0" vgrow="ALWAYS"/>
+                    </rowConstraints>
+
+                    <!-- График 1: Первый датчик расхода -->
+                    <HBox GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="chart-card">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <LineChart fx:id="chartOneSpeed" title="Первый датчик расхода" createSymbols="true"
+                                       alternativeRowFillVisible="false">
+                                <xAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="-30" upperBound="0" tickUnit="5"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="0" upperBound="20" tickUnit="5"/>
+                                </yAxis>
+                            </LineChart>
+                            <Label fx:id="labelOneSpeed" text="Наведите мышь на график..." StackPane.alignment="TOP_LEFT"
+                                   styleClass="info-panel"/>
+                            <Circle fx:id="circleOneSpeed" radius="5" visible="false" StackPane.alignment="TOP_LEFT"
+                                    styleClass="tracker-circle, tracker-speed-1"/>
+                        </StackPane>
+                        <TableView fx:id="tableOneSpeed" styleClass="data-table">
+                            <columns>
+                                <TableColumn fx:id="colTimeOneS" text="Время" prefWidth="70.0" sortable="false"/>
+                                <TableColumn fx:id="colValueOneS" text="Знач." prefWidth="75.0" sortable="false"/>
+                            </columns>
+                        </TableView>
+                    </HBox>
+
+                    <!-- График 2: Второй датчик расхода -->
+                    <HBox GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="chart-card">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <LineChart fx:id="chartTwoSpeed" title="Второй датчик расхода" createSymbols="true"
+                                       alternativeRowFillVisible="false">
+                                <xAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="-30" upperBound="0" tickUnit="5"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="0" upperBound="20" tickUnit="5"/>
+                                </yAxis>
+                            </LineChart>
+                            <Label fx:id="labelTwoSpeed" text="Наведите мышь на график..." StackPane.alignment="TOP_LEFT"
+                                   styleClass="info-panel"/>
+                            <Circle fx:id="circleTwoSpeed" radius="5" visible="false" StackPane.alignment="TOP_LEFT"
+                                    styleClass="tracker-circle, tracker-speed-2"/>
+                        </StackPane>
+                        <TableView fx:id="tableTwoSpeed" styleClass="data-table">
+                            <columns>
+                                <TableColumn fx:id="colTimeTwoS" text="Время" prefWidth="70.0" sortable="false"/>
+                                <TableColumn fx:id="colValueTwoS" text="Знач." prefWidth="75.0" sortable="false"/>
+                            </columns>
+                        </TableView>
+                    </HBox>
+
+                    <!-- График 3: Первый датчик давления -->
+                    <HBox GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="chart-card">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <LineChart fx:id="chartOnePressure" title="Первый датчик давления" createSymbols="true"
+                                       alternativeRowFillVisible="false">
+                                <xAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="-30" upperBound="0" tickUnit="5"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="0" upperBound="50" tickUnit="20"/>
+                                </yAxis>
+                            </LineChart>
+                            <Label fx:id="labelOnePressure" text="Наведите мышь на график..." StackPane.alignment="TOP_LEFT"
+                                   styleClass="info-panel"/>
+                            <Circle fx:id="circleOnePressure" radius="5" visible="false" StackPane.alignment="TOP_LEFT"
+                                    styleClass="tracker-circle, tracker-pressure-1"/>
+                        </StackPane>
+                        <TableView fx:id="tableOnePressure" styleClass="data-table">
+                            <columns>
+                                <TableColumn fx:id="colTimeOneP" text="Время" prefWidth="70.0" sortable="false"/>
+                                <TableColumn fx:id="colValueOneP" text="Знач." prefWidth="75.0" sortable="false"/>
+                            </columns>
+                        </TableView>
+                    </HBox>
+
+                    <!-- График 4: Второй датчик давления -->
+                    <HBox GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="chart-card">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <LineChart fx:id="chartTwoPressure" title="Второй датчик давления" createSymbols="true"
+                                       alternativeRowFillVisible="false">
+                                <xAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="-30" upperBound="0" tickUnit="5"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis autoRanging="false" lowerBound="0" upperBound="50" tickUnit="20"/>
+                                </yAxis>
+                            </LineChart>
+                            <Label fx:id="labelTwoPressure" text="Наведите мышь на график..." StackPane.alignment="TOP_LEFT"
+                                   styleClass="info-panel"/>
+                            <Circle fx:id="circleTwoPressure" radius="5" visible="false" StackPane.alignment="TOP_LEFT"
+                                    styleClass="tracker-circle, tracker-pressure-2"/>
+                        </StackPane>
+                        <TableView fx:id="tableTwoPressure" styleClass="data-table">
+                            <columns>
+                                <TableColumn fx:id="colTimeTwoP" text="Время" prefWidth="70.0" sortable="false"/>
+                                <TableColumn fx:id="colValueTwoP" text="Знач." prefWidth="75.0" sortable="false"/>
+                            </columns>
+                        </TableView>
+                    </HBox>
+
+                </GridPane>
+            </VBox>
+        </Tab>
+
+        <!-- ================= ВКЛАДКА 2: МАТЕМАТИЧЕСКАЯ МОДЕЛЬ ================= -->
+        <!-- ВКЛАДКА 2: МАТЕМАТИЧЕСКАЯ МОДЕЛЬ -->
+        <Tab text="Математическая модель">
+            <HBox spacing="15" style="-fx-padding: 15;">
+                <!-- Левая панель: параметры и управление -->
+                <ScrollPane fitToWidth="true" prefWidth="350" minWidth="330" hbarPolicy="NEVER"
+                            style="-fx-background-color: transparent;">
+                    <VBox spacing="10" styleClass="model-sidebar">
+                        <Label text="Параметры потока и среды" style="-fx-font-weight: bold; "/>
+                        <Separator/>
+
+
+                        <GridPane vgap="7" hgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="175" hgrow="SOMETIMES"/>
+                                <ColumnConstraints prefWidth="120" hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Расход Q (мл/с):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputQ" text="2.2" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Давление P1 на входе (кПа):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputP1" text="9.400" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Давление P2 на выходе (кПа):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputP2" text="8.1" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Вязкость μ (Па·с):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputMu" text="0.001" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Пористость ε:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputEpsilon" text="0.204" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Проницаемость K (м²):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputK" text="3.979e-10" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="Коэф. удержания ka (1/с):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputKa" text="0.01" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                            <Label text="Диффузия Deff (м²/с):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputDeff" text="1.0e-8" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                            <Label text="Входная конц. C0:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputC0" text="100.0" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+
+                        <Separator/>
+                        <Label text="Сетка и время расчета" style="-fx-font-weight: bold; "/>
+
+                        <GridPane vgap="7" hgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="175" hgrow="SOMETIMES"/>
+                                <ColumnConstraints prefWidth="120" hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Шаг сетки h (м):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputH" text="0.0002" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Шаг по времени τ (с):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputTau" text="0.05" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Время подачи агента (с):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputInjectionTime" text="7.0" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Общее время T (с):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="inputTotalTime" text="10.0" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <CheckBox fx:id="chkFocusPorous" text="Приблизить пористую зону [Z1, Z2]" selected="true"/>
+
+                        <Separator/>
+
+                        <Button fx:id="btnFetchSensors" text="Взять Q, P1, P2 с датчиков" maxWidth="Infinity" styleClass="btn, btn-primary"/>
+                        <Button fx:id="btnCalcK" text="Рассчитать K по Q, P1, P2" maxWidth="Infinity" styleClass="btn, btn-secondary"/>
+                        <Button fx:id="btnRunModel" text="Рассчитать давление p(z)" maxWidth="Infinity" styleClass="btn, btn-primary"/>
+
+                        <HBox spacing="8">
+                            <Button fx:id="btnStepOnce" text="+1 шаг (τ)" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn, btn-secondary"/>
+                            <Button fx:id="btnSolveFull" text="Все решение" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn, btn-success"/>
+                        </HBox>
+
+                        <HBox spacing="8">
+                            <Button fx:id="btnStartTransport" text="Запустить перенос" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn, btn-danger"/>
+                            <Button fx:id="btnResetTransport" text="Сбросить" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn, btn-secondary"/>
+                        </HBox>
+
+                        <Label fx:id="lblCalculatedK" text="Расчетный K: —" wrapText="true" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblModelInfo" text="t = 0.000 с" wrapText="true" style=""/>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Правая панель: графики модели -->
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <!-- VBox.vgrow="ALWAYS" title="Профиль давления p(z) вдоль трубки" -->
+                    <LineChart visible="false" fx:id="chartModelPressure"  animated="false" prefHeight="300">
+                        <xAxis><NumberAxis fx:id="axisPressureX" label="z (м)"/></xAxis>
+                        <yAxis><NumberAxis fx:id="axisPressureY" label="p (кПа)" autoRanging="true" forceZeroInRange="false"/></yAxis>
+                    </LineChart>
+
+                    <!-- title="Концентрация в пористой зоне: свободные C(z) и удержанные S(z)" -->
+                    <LineChart visible="true" VBox.vgrow="ALWAYS" fx:id="chartModelTransport"  animated="false">
+                        <xAxis><NumberAxis fx:id="axisTransportX" label="z (м)"/></xAxis>
+                        <yAxis><NumberAxis fx:id="axisTransportY" label="Концентрация" autoRanging="false" lowerBound="0" upperBound="50"/></yAxis>
+                    </LineChart>
+                </VBox>
+            </HBox>
+        </Tab>
+    </TabPane>
+
+    <!-- ГЛОБАЛЬНОЕ ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ ПОВЕРХ ВСЕХ ВКЛАДОК -->
+    <Label fx:id="statusLabel" visible="false" managed="false" mouseTransparent="true"
+           StackPane.alignment="TOP_RIGHT" styleClass="status-toast">
+        <StackPane.margin>
+            <Insets top="8.0" right="18.0"/>
+        </StackPane.margin>
+    </Label>
+
+</StackPane>
